@@ -1,0 +1,14 @@
+digraph G {
+  rankdir=TB;
+  graph [fontname="Arial", bgcolor="white"];
+  node [shape=box, style="rounded", fontname="Arial"];
+  critical [label="Initial response\ncritical props only"];
+  paint [label="First useful paint"];
+  deferred [label="Deferred request\nstats / heavy widgets"];
+  visible [label="WhenVisible request\nbelow-the-fold data"];
+  prefetch [label="Prefetch cache\nlikely next navigation"];
+  critical -> paint;
+  paint -> deferred;
+  paint -> visible;
+  paint -> prefetch;
+}

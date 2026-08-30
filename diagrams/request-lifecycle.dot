@@ -1,0 +1,13 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="Arial", bgcolor="white", nodesep=0.55, ranksep=0.7];
+  node [shape=box, style="rounded", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=10];
+  user [label="User interaction"];
+  react [label="React + Inertia\nintercepts visit"];
+  laravel [label="Laravel route/controller\nselects & evaluates props"];
+  page [label="Inertia page object\ncomponent + props"];
+  render [label="Merge / replace props\nrender + history"];
+  user -> react -> laravel -> page -> render;
+  render -> react [label="next visit", style=dashed];
+}

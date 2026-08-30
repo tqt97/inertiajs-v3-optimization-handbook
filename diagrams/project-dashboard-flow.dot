@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="Arial", bgcolor="white", nodesep=0.45];
+  node [shape=box, style="rounded", fontname="Arial", fontsize=10];
+  page [label="Projects/Show"];
+  critical [label="project + activity page 1\ninitial"];
+  once [label="activityTypes\nonce + expiry"];
+  stats [label="stats\ndefer + rescue"];
+  audit [label="auditPreview\noptional + WhenVisible"];
+  poll [label="deploymentStatus\npoll only + rest"];
+  optimistic [label="bookmark\noptimistic + rollback"];
+  next [label="next project\nprefetch + cache tags"];
+  page -> critical;
+  page -> once;
+  page -> stats;
+  page -> audit;
+  page -> poll;
+  page -> optimistic;
+  page -> next;
+}
